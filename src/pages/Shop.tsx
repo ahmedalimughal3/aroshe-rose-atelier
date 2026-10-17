@@ -1,19 +1,6 @@
-import ProductCard from "@/components/ProductCard";
-import { products } from "@/data/products";
-
-export default function Shop() {
-  return (
-    <div className="min-h-screen bg-[hsl(var(--warm-bg))]">
-      <div className="py-16 text-center">
-        <h1 className="text-4xl md:text-5xl font-light text-foreground">Shop</h1>
-      </div>
-      <div className="max-w-7xl mx-auto px-6 pb-24">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          {products.map(product => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+import { useSearchParams } from 'react-router-dom';
+import { Search, X } from 'lucide-react';
+import ProductCard from '@/components/ProductCard';
+import { categories, filterProducts } from '@/data/products';
+import { Button } from '@/components/ui/button';
+export default function Shop(){const [params,setParams]=useSearchParams();const category=params.get('category')||'All';const query=params.get('q')||'';const list=filterProducts(category,query);return <section className="site-width py-10 md:py-16"><div className="text-center mb-10"><p className="eyebrow mb-3">THE AROSHE WARDROBE</p><h1 className="brand-font text-4xl md:text-5xl">{category==='All'?'The collection':`${category} edit`}</h1><p className="text-sm text-muted-foreground mt-4">Curated unstitched suits. A signature that's yours.</p></div><div className="flex flex-wrap justify-between items-center gap-5 border-y border-border py-4 mb-8"><div className="flex gap-1 flex-wrap">{categories.map(c=><Button key={c} variant={category===c?'default':'ghost'} size="sm" onClick={()=>setParams({category:c,...(query?{q:query}:{})})}>{c}</Button>)}</div><div className="flex items-center gap-2"><Search className="w-4 h-4 text-muted-foreground"/><input aria-label="Search collection" value={query} onChange={e=>setParams({category,q:e.target.value})} placeholder="Search…" className="bg-transparent w-32 outline-none text-sm"/>{query&&<Button size="icon" variant="ghost" onClick={()=>setParams({category})} aria-label="Clear search"><X/></Button>}</div></div><p className="text-xs text-muted-foreground mb-6">{list.length} styles</p><div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-10">{list.map(p=><ProductCard key={p.slug} product={p}/>)}</div>{list.length===0&&<div className="text-center py-16"><p className="brand-font text-2xl mb-4">No styles found</p><Button variant="outline" onClick={()=>setParams({})}>View all styles</Button></div>}</section>}

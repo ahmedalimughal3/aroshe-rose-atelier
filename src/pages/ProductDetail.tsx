@@ -4,6 +4,7 @@ import { getProductBySlug, getRelatedProducts } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import QuantitySelector from "@/components/QuantitySelector";
+import { Button } from "@/components/ui/button";
 import ProductCard from "@/components/ProductCard";
 
 export default function ProductDetail() {
@@ -45,33 +46,35 @@ export default function ProductDetail() {
 
           {/* Info */}
           <div className="flex flex-col">
-            <h1 className="text-2xl md:text-3xl font-bold uppercase tracking-wide text-foreground mb-4">{product.name}</h1>
-            <p className="text-4xl md:text-5xl font-bold text-foreground mb-6">${product.price.toFixed(2)}</p>
+            <h1 className="brand-font text-3xl md:text-4xl font-normal text-foreground mb-4">{product.name}</h1>
+            <p className="text-lg text-primary mb-6">Price on request</p>
             {product.availability && (
               <p className="text-sm text-accent font-medium mb-4">{product.availability}</p>
             )}
-            <p className="text-base leading-relaxed text-muted-foreground mb-8">{product.description}</p>
+            <p className="text-sm text-primary mb-4">Curated unstitched suit · Premium packaging</p><p className="text-base leading-relaxed text-muted-foreground mb-8">{product.description}</p>
 
             {!isSoldOut ? (
               <div className="flex items-stretch gap-3">
                 <QuantitySelector quantity={quantity} onChange={setQuantity} />
-                <button
+                <Button
                   onClick={handleAddToCart}
                   className="flex-1 py-3 bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"
                 >
-                  Add To Cart
-                </button>
+                  Add to bag
+                </Button>
               </div>
             ) : (
-              <button
+              <Button
                 disabled
                 className="w-full py-3 bg-muted text-muted-foreground text-sm font-medium cursor-not-allowed"
               >
                 Sold Out
-              </button>
+              </Button>
             )}
+            <Link to="/contact" className="text-sm text-primary underline mt-6">Enquire about this suit</Link>
           </div>
         </div>
+        {product.detailImage && <img src={product.detailImage} alt={`${product.name} fabric details`} className="mt-10 w-full max-w-lg object-contain" />}
       </section>
 
       {related.length > 0 && (
