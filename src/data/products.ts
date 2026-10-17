@@ -1,104 +1,21 @@
-import goldenMistPair from "@/assets/products/golden-mist-pair.jpg";
-import milkDipCup from "@/assets/products/milk-dip-cup.jpg";
-import harvestMoonCup from "@/assets/products/harvest-moon-cup.jpg";
-import springBlade from "@/assets/products/spring-blade.jpg";
-import classicSet from "@/assets/products/classic-set.jpg";
-import countryFeastSet from "@/assets/products/country-feast-set.jpg";
-import earthSkyPlanter from "@/assets/products/earth-sky-planter.jpg";
-import goldenBlushCup from "@/assets/products/golden-blush-cup.jpg";
-import saltSpout from "@/assets/products/salt-spout.jpg";
-
-export interface Product {
-  slug: string;
-  name: string;
-  price: number;
-  originalPrice?: number;
-  image: string;
-  description: string;
-  badge?: "sale" | "sold-out";
-  availability?: string;
-}
-
+import lavender from '@/assets/aroshe/845178054_18115233739985436_6024532375422444005_n.webp.asset.json';
+import green from '@/assets/aroshe/847665541_18115627447985436_320031752055666353_n.webp.asset.json';
+import blue from '@/assets/aroshe/846667674_18115683607985436_6460382301404764399_n.webp.asset.json';
+import yellow from '@/assets/aroshe/845100527_18115458775985436_5139945836861128945_n.webp.asset.json';
+import midnight from '@/assets/aroshe/843494943_18115406707985436_5803458562718139470_n.webp.asset.json';
+import bloom from '@/assets/aroshe/849663537_18115912222985436_7025882812879283181_n.webp.asset.json';
+import detail from '@/assets/aroshe/989c9c55-19c1-47c5-a0c4-20cfc418ccfc.webp.asset.json';
+export interface Product { slug: string; name: string; price: number; originalPrice?: number; image: string; detailImage?: string; description: string; category: string; badge?: 'sale' | 'sold-out'; availability?: string; }
 export const products: Product[] = [
-  {
-    slug: "spring-blade",
-    name: "Moss Stitch Cardigan",
-    price: 50,
-    image: springBlade,
-    description: "Hand-knitted from locally sourced wool using a textured moss stitch pattern. The relaxed silhouette drapes naturally, with hand-carved wooden buttons and ribbed cuffs for a refined finish.",
-  },
-  {
-    slug: "classic-set",
-    name: "Cable Knit Sweater",
-    price: 50,
-    image: classicSet,
-    description: "A timeless cable knit pullover crafted from undyed heritage wool. Each twist and braid is worked by hand, creating a rich surface texture that softens beautifully with wear.",
-  },
-  {
-    slug: "country-feast-set",
-    name: "Merino Wool Scarf Set",
-    price: 50,
-    image: countryFeastSet,
-    description: "A coordinated set of two generously sized scarves in complementary earth tones. Knitted from extra-fine merino for a soft hand feel, with hand-twisted fringe detailing.",
-  },
-  {
-    slug: "earth-sky-planter",
-    name: "Alpaca Blend Beanie",
-    price: 40,
-    originalPrice: 50,
-    image: earthSkyPlanter,
-    badge: "sale",
-    description: "A cozy ribbed beanie knitted from a baby alpaca and wool blend. Lightweight yet warm, with a gently slouched crown and folded brim that fits all head sizes.",
-  },
-  {
-    slug: "golden-blush-cup",
-    name: "Ribbed Wool Vest",
-    price: 50,
-    image: goldenBlushCup,
-    description: "A versatile layering piece in a deep rib knit, crafted from medium-weight lambswool. The V-neck and clean armholes make it perfect over a shirt or worn alone in warmer months.",
-  },
-  {
-    slug: "harvest-moon-cup",
-    name: "Chunky Knit Pullover",
-    price: 50,
-    image: harvestMoonCup,
-    availability: "Only 4 available",
-    description: "Our most substantial knit — a chunky-gauge pullover worked in a bold herringbone pattern. Made from hand-dyed wool in our signature rust colorway, with dropped shoulders and a relaxed fit.",
-  },
-  {
-    slug: "milk-dip-cup",
-    name: "Cashmere Wrap",
-    price: 50,
-    image: milkDipCup,
-    description: "An oversized wrap knitted from pure Mongolian cashmere in a delicate stockinette stitch. Finished with a subtle fringe edge, this piece is as soft as it is elegant.",
-  },
-  {
-    slug: "salt-spout",
-    name: "Heritage Mittens",
-    price: 50,
-    image: saltSpout,
-    badge: "sold-out",
-    description: "Traditional stranded colourwork mittens inspired by Nordic knitting heritage. Knitted from sturdy Shetland wool in natural undyed shades for a piece that tells a story.",
-  },
-  {
-    slug: "golden-mist-pair",
-    name: "Lambswool Socks Pair",
-    price: 50,
-    image: goldenMistPair,
-    description: "A pair of mid-calf socks knitted from brushed lambswool with reinforced heels and toes. The ribbed leg ensures a snug fit, while the soft fiber keeps feet warm all day.",
-  },
+ {slug:'lavender-bloom',name:'Lavender Bloom',image:lavender.url,detailImage:detail.url,category:'Florals',price:0,description:'A soft lavender palette with blooming floral prints and beautifully detailed borders. Curated unstitched fabric, ready to become your own signature silhouette.'},
+ {slug:'green-elegance',name:'Green Elegance',image:green.url,category:'Everyday',price:0,description:'A graceful sage-green suit with intricate botanical detailing. A fresh addition to your unstitched wardrobe, selected by AROSHE.'},
+ {slug:'royal-blue',name:'Royal Blue',image:blue.url,category:'Everyday',price:0,description:'A striking blue palette with delicate printed details. Curated unstitched fabric for a look that is distinctly yours.'},
+ {slug:'golden-florals',name:'Golden Florals',image:yellow.url,category:'Florals',price:0,description:'Sunshine-yellow florals paired with contrasting green accents. A beautifully coordinated unstitched suit from the AROSHE edit.'},
+ {slug:'midnight-elegance',name:'Midnight Elegance',image:midnight.url,category:'Evening',price:0,description:'A rich dark palette with refined printed detailing. An elegant unstitched selection for your evening wardrobe.'},
+ {slug:'midnight-bloom',name:'Midnight Bloom',image:bloom.url,category:'Evening',price:0,description:'Deep tones meet delicate floral accents in this unstitched suit. Selected for an expressive, elegant finish.'},
 ];
-
-export const featuredProducts = [
-  products.find(p => p.slug === "golden-mist-pair")!,
-  products.find(p => p.slug === "milk-dip-cup")!,
-  products.find(p => p.slug === "harvest-moon-cup")!,
-];
-
-export function getProductBySlug(slug: string): Product | undefined {
-  return products.find(p => p.slug === slug);
-}
-
-export function getRelatedProducts(slug: string, count = 3): Product[] {
-  return products.filter(p => p.slug !== slug && p.badge !== "sold-out").slice(0, count);
-}
+export const featuredProducts = products.slice(0,4);
+export const categories = ['All','Florals','Everyday','Evening'] as const;
+export function filterProducts(category: string, query = '') { return products.filter(p => (category === 'All' || p.category === category) && p.name.toLowerCase().includes(query.toLowerCase())); }
+export function getProductBySlug(slug: string) { return products.find(p => p.slug === slug); }
+export function getRelatedProducts(slug: string, count = 3) { return products.filter(p => p.slug !== slug).slice(0,count); }

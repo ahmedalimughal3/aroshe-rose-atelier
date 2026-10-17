@@ -1,85 +1,16 @@
-import { Link } from "react-router-dom";
-import heroBg from "@/assets/hero-bg.jpg";
-import coreCollection from "@/assets/collections/core-collection.jpg";
-import setsAndPairs from "@/assets/collections/sets-and-pairs.jpg";
-import NewsletterSignup from "@/components/NewsletterSignup";
-import { featuredProducts } from "@/data/products";
-
-export default function Index() {
-  return (
-    <>
-      {/* Hero — full bleed, header overlays this */}
-      <section className="w-full h-[70vh] relative -mt-[72px]">
-        <img src={heroBg} alt="Handcrafted artisan knitwear" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-[hsl(30_30%_22%/0.3)]" />
-        <div className="absolute bottom-0 left-0 right-0 px-6 pb-16 md:pb-20">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-light text-white tracking-wide max-w-7xl mx-auto leading-none">
-            New Collection
-          </h1>
-        </div>
-      </section>
-
-      {/* Featured Products — side-by-side layout */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 items-start">
-        <h2 className="text-3xl md:text-4xl font-light text-foreground leading-snug">
-            Handcrafted knitwear for every season.
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {featuredProducts.map(product => (
-              <Link
-                key={product.slug}
-                to={`/product/${product.slug}`}
-                className="group block"
-              >
-                <div className="bg-[hsl(var(--warm-bg))] aspect-square overflow-hidden mb-4">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-                <h3 className="text-base font-light text-foreground mb-1">{product.name}</h3>
-                <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Collections — tight gap, polished overlays */}
-      <section className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <Link to="/collections/core" className="relative overflow-hidden group block">
-            <img
-              src={coreCollection}
-              alt="The Core Collection"
-              className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500 flex flex-col justify-between p-8">
-              <span className="text-sm uppercase tracking-widest text-white/80">Explore</span>
-              <h3 className="text-2xl md:text-3xl font-light text-white">The Core Collection</h3>
-            </div>
-          </Link>
-          <Link to="/collections/sets-and-pairs" className="relative overflow-hidden group block">
-            <img
-              src={setsAndPairs}
-              alt="Sets and Pairs"
-              className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500 flex flex-col justify-between p-8">
-              <span className="text-sm uppercase tracking-widest text-white/80">Start Fresh</span>
-              <h3 className="text-2xl md:text-3xl font-light text-white">Sets and Pairs</h3>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* Newsletter */}
-      <div className="mt-12">
-        <NewsletterSignup />
-      </div>
-    </>
-  );
-}
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, PackageCheck, Truck, Sparkles, Flower2 } from 'lucide-react';
+import hero from '@/assets/aroshe-editorial.jpg';
+import { products, featuredProducts } from '@/data/products';
+import ProductCard from '@/components/ProductCard';
+import Reveal from '@/components/Reveal';
+import { Button } from '@/components/ui/button';
+const circles=[{label:'All suits',category:'All',image:products[0].image},{label:'Floral edit',category:'Florals',image:products[3].image},{label:'Everyday elegance',category:'Everyday',image:products[1].image},{label:'Evening edit',category:'Evening',image:products[4].image},{label:'New arrivals',category:'All',image:products[2].image}];
+export default function Index(){return <>
+ <section className="editorial-hero relative overflow-hidden"><img src={hero} alt="AROSHE sage-green suit in a sunlit garden" className="absolute inset-0 w-full h-full object-cover hero-photo"/><div className="absolute inset-0 hero-wash"/><div className="site-width relative h-full flex items-center"><div className="hero-copy max-w-md"><p className="eyebrow mb-5 flex items-center gap-2"><span className="w-6 h-px bg-primary"/> THE AROSHE EDIT</p><h1 className="brand-font text-5xl md:text-7xl leading-[1.04] text-foreground">New<br/><span className="italic">Collection</span></h1><p className="text-sm md:text-base max-w-[260px] mt-6 mb-8 leading-relaxed">Multiple brands. One signature.<br/>Unstitched suits, thoughtfully curated.</p><Button asChild size="lg" className="h-12"><Link to="/shop">Discover the collection <ArrowUpRight/></Link></Button><p className="text-[10px] text-muted-foreground mt-5">A little elegance. Entirely yours.</p></div></div><div className="absolute bottom-5 right-6 md:right-12 flex items-center gap-4 text-xs text-primary"><span>01 / 01</span><span className="w-16 h-px bg-primary"/> GREEN ELEGANCE</div></section>
+ <div className="border-b border-border bg-background"><div className="site-width py-5 flex flex-wrap justify-center md:justify-between gap-4 text-[10px] md:text-xs text-muted-foreground"><span className="flex gap-2 items-center"><Sparkles className="w-4 h-4 text-primary"/>Curated multi-brand fashion</span><span className="flex gap-2 items-center"><PackageCheck className="w-4 h-4 text-primary"/>Premium packaging</span><span className="flex gap-2 items-center"><Truck className="w-4 h-4 text-primary"/>Nationwide delivery</span></div></div>
+ <section className="site-width py-12 md:py-16"><Reveal><div className="text-center mb-8"><p className="eyebrow mb-2">FIND YOUR SIGNATURE</p><h2 className="brand-font text-3xl md:text-4xl">A world of beautiful choices</h2></div><div className="flex justify-start sm:justify-center gap-6 md:gap-12 overflow-x-auto pb-3 category-row">{circles.map(c=><Link to={`/shop?category=${c.category}`} key={c.label} className="group shrink-0 text-center w-24 md:w-32"><div className="category-ring p-1 rounded-full mb-3"><div className="rounded-full overflow-hidden aspect-square"><img src={c.image} alt={c.label} className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"/></div></div><span className="text-xs">{c.label}</span></Link>)}</div></Reveal></section>
+ <section className="site-width pb-16 md:pb-20"><Reveal><div className="flex justify-between gap-4 items-end mb-8"><div><p className="eyebrow mb-2">FRESHLY CURATED</p><h2 className="brand-font text-3xl md:text-4xl">New arrivals</h2></div><Button asChild variant="link" className="p-0 text-xs"><Link to="/shop">View all <ArrowRight/></Link></Button></div><div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-8">{featuredProducts.map(p=><ProductCard key={p.slug} product={p}/>)}</div></Reveal></section>
+ <section className="bg-secondary/50 py-14 md:py-16"><div className="site-width"><Reveal><div className="mb-8 flex justify-between items-end"><div><p className="eyebrow mb-2">THE STYLE EDITS</p><h2 className="brand-font text-3xl md:text-4xl">Explore your mood</h2></div><Flower2 className="w-8 h-8 text-primary"/></div><div className="grid md:grid-cols-2 gap-5">{[{title:'In full bloom',sub:'The floral edit',image:products[0].detailImage,to:'/shop?category=Florals'},{title:'After hours',sub:'The evening edit',image:products[5].image,to:'/shop?category=Evening'}].map(c=><Link to={c.to} key={c.title} className="collection-tile relative group overflow-hidden"><img src={c.image} alt={c.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"/><div className="absolute inset-0 collection-wash"/><div className="absolute bottom-0 inset-x-0 p-6 flex justify-between items-end text-overlay-foreground"><div><p className="text-[10px] mb-2">{c.sub.toUpperCase()}</p><h3 className="brand-font text-3xl">{c.title}</h3></div><ArrowUpRight className="w-6 h-6"/></div></Link>)}</div></Reveal></div></section>
+ <section className="site-width py-16 md:py-24 text-center"><Reveal><Flower2 className="w-8 h-8 text-primary mx-auto mb-5"/><p className="eyebrow mb-4">AROSHE · MULTI-BRAND FASHION</p><h2 className="brand-font text-3xl md:text-5xl leading-tight">Multiple Brands.<br/><span className="italic text-primary">One Signature.</span></h2><p className="max-w-lg mx-auto text-sm text-muted-foreground leading-relaxed my-6">Beautiful prints, graceful palettes, and the freedom to make it your own. Discover our curated world of unstitched suits.</p><Button variant="link" asChild><Link to="/about">The story of AROSHE <ArrowRight/></Link></Button></Reveal></section>
+ </>}

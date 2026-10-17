@@ -8,7 +8,7 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
       <Header />
-      <main className="flex-1 pt-[72px] bg-warm-bg">
+      <main className="flex-1 bg-background">
         <Outlet />
       </main>
       <Footer />
