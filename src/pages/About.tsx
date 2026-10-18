@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Flower2 } from 'lucide-react';
-import hero from '@/assets/aroshe-editorial.jpg';
+import hero from '@/assets/aroshe-editorial.webp';
 import { Button } from '@/components/ui/button';
 export default function About(){return <article><div className="site-width text-center py-14 md:py-20"><p className="eyebrow mb-4">OUR STORY</p><h1 className="brand-font text-4xl md:text-6xl">AROSHE</h1><p className="brand-font text-2xl md:text-3xl italic text-primary mt-5">Multiple Brands • One Signature</p></div><img src={hero} alt="AROSHE Green Elegance suit" className="w-full max-h-[520px] object-cover"/><div className="max-w-2xl mx-auto px-6 py-16 text-center"><Flower2 className="w-8 h-8 mx-auto text-primary mb-6"/><h2 className="brand-font text-3xl mb-6">A wardrobe that's entirely yours.</h2><p className="text-muted-foreground text-sm leading-7 mb-5">AROSHE brings multiple brands together in one carefully curated fashion destination. Our unstitched suits celebrate beautiful prints, expressive colours, and your individual style.</p><p className="text-muted-foreground text-sm leading-7 mb-8">With premium packaging and nationwide delivery, your next signature look is waiting to be discovered.</p><Button asChild><Link to="/shop">Discover the collection <ArrowUpRight/></Link></Button></div></article>}
