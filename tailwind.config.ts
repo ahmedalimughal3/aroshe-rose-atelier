@@ -48,6 +48,9 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         "warm-bg": "hsl(var(--warm-bg))",
+        footer: { DEFAULT: "hsl(var(--footer))", foreground: "hsl(var(--footer-foreground))" },
+        "overlay-foreground": "hsl(var(--overlay-foreground))",
+        whatsapp: { DEFAULT: "hsl(var(--whatsapp))", foreground: "hsl(var(--whatsapp-foreground))" },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

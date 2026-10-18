@@ -1,40 +1,14 @@
 import { Minus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-interface Props {
-  quantity: number;
-  onChange: (q: number) => void;
-  min?: number;
-  max?: number;
-}
+interface Props { quantity: number; onChange: (q: number) => void; min?: number; max?: number; }
 
 export default function QuantitySelector({ quantity, onChange, min = 1, max = 99 }: Props) {
   return (
-    <div className="flex items-center gap-4">
-      <button
-        onClick={() => onChange(Math.max(min, quantity - 1))}
-        className="w-10 h-10 border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
-        aria-label="Decrease quantity"
-      >
-        <Minus className="w-4 h-4" />
-      </button>
-      <input
-        type="number"
-        value={quantity}
-        onChange={e => {
-          const val = parseInt(e.target.value);
-          if (!isNaN(val)) onChange(Math.min(max, Math.max(min, val)));
-        }}
-        className="w-16 h-10 border border-gray-300 text-center"
-        min={min}
-        max={max}
-      />
-      <button
-        onClick={() => onChange(Math.min(max, quantity + 1))}
-        className="w-10 h-10 border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
-        aria-label="Increase quantity"
-      >
-        <Plus className="w-4 h-4" />
-      </button>
+    <div className="inline-flex items-center border border-border h-10">
+      <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => onChange(Math.max(min, quantity - 1))} aria-label="Decrease quantity"><Minus /></Button>
+      <span className="w-10 text-center text-sm" aria-live="polite">{quantity}</span>
+      <Button variant="ghost" size="icon" className="h-10 w-10" onClick={() => onChange(Math.min(max, quantity + 1))} aria-label="Increase quantity"><Plus /></Button>
     </div>
   );
 }
