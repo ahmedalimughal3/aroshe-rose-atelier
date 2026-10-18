@@ -6,6 +6,8 @@ import { useToast } from "@/hooks/use-toast";
 import QuantitySelector from "@/components/QuantitySelector";
 import { Button } from "@/components/ui/button";
 import ProductCard from "@/components/ProductCard";
+import { whatsappOrderUrl } from "@/lib/whatsapp";
+import { MessageCircle } from "lucide-react";
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -31,7 +33,7 @@ export default function ProductDetail() {
 
   return (
     <>
-      <section className="max-w-6xl mx-auto px-6 py-8">
+      <section className="site-width py-8">
         <nav className="text-sm text-muted-foreground mb-6">
           <Link to="/shop" className="hover:text-foreground transition-colors">Shop</Link>
           <span className="mx-2">›</span>
@@ -40,8 +42,8 @@ export default function ProductDetail() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           {/* Image */}
-          <div className="w-full aspect-[4/5] bg-warm-bg">
-            <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+          <div className="w-full aspect-[4/5] bg-warm-bg overflow-hidden">
+            <img src={product.image} alt={product.name} className="w-full h-full object-cover hero-photo" />
           </div>
 
           {/* Info */}
@@ -58,7 +60,7 @@ export default function ProductDetail() {
                 <QuantitySelector quantity={quantity} onChange={setQuantity} />
                 <Button
                   onClick={handleAddToCart}
-                  className="flex-1 py-3 bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"
+                  size="lg" className="flex-1 h-10"
                 >
                   Add to bag
                 </Button>
@@ -71,16 +73,16 @@ export default function ProductDetail() {
                 Sold Out
               </Button>
             )}
-            <Link to="/contact" className="text-sm text-primary underline mt-6">Enquire about this suit</Link>
+            <Button asChild variant="outline" size="lg" className="mt-4 border-whatsapp text-whatsapp hover:bg-whatsapp hover:text-whatsapp-foreground"><a href={whatsappOrderUrl([{ name: product.name, price: product.price, quantity }])} target="_blank" rel="noopener noreferrer"><MessageCircle /> Order this on WhatsApp</a></Button>
           </div>
         </div>
         {product.detailImage && <img src={product.detailImage} alt={`${product.name} fabric details`} className="mt-10 w-full max-w-lg object-contain" />}
       </section>
 
       {related.length > 0 && (
-        <section className="max-w-6xl mx-auto px-6 py-16">
-          <h2 className="text-2xl font-light text-foreground mb-8">You Might Also Like</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <section className="site-width py-16">
+          <h2 className="brand-font text-3xl mb-8">You Might Also Like</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
             {related.map(p => (
               <ProductCard key={p.slug} product={p} />
             ))}
