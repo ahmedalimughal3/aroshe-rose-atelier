@@ -1,6 +1,7 @@
 # AROSHE storefront
-- [ ] Apply uploaded logo and brand theme throughout the storefront.
-- [ ] Replace knitwear with uploaded dress photography and New Collection.
-- [ ] Build compact collections, animated circular categories, and responsive header/footer.
-- [ ] Verify shopping navigation and desktop/mobile presentation.
-- [ ] Future: admin-managed videos, maximum five; deferred by user, not part of this frontend task.
+- [ ] Make brand and product images portable to Vercel.
+- [ ] Connect live products, categories and brands to Lovable Cloud.
+- [ ] Add profile accounts, email-code login and secure admin two-factor authentication.
+- [ ] Add admin product/category/brand management and media uploads.
+- [ ] Add Brands and Collections pages and verify storefront/admin flows.
+- [ ] Admin account setup: owner must securely choose a fresh password and verify email.
