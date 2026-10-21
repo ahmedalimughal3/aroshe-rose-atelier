@@ -103,7 +103,13 @@ function ProductForm({ row, categories, brands, onDone, onCancel }:
     setBusy(true);
     try {
       const slug = form.slug || slugify(form.name);
-      const data = productSchema.parse({ ...form, slug, price: form.price, image: form.image });
+      const parsed = productSchema.parse({ ...form, slug, price: form.price, image: form.image });
+      const data = {
+        name: parsed.name ?? form.name, slug: parsed.slug ?? slug, price: parsed.price ?? 0,
+        image: parsed.image ?? form.image, detail_image: parsed.detail_image ?? '',
+        description: parsed.description ?? '', category_id: parsed.category_id ?? null, brand_id: parsed.brand_id ?? null,
+        active: parsed.active ?? true, featured: parsed.featured ?? false, sold_out: parsed.sold_out ?? false,
+      };
       const { error } = isNew
         ? await supabase.from('products').insert(data)
         : await supabase.from('products').update(data).eq('id', row!.id);
@@ -161,7 +167,8 @@ function TaxonomyForm({ table, row, onDone, onCancel }: { table: 'categories' | 
     e.preventDefault();
     setBusy(true);
     try {
-      const data = taxonomySchema.parse(form);
+      const parsed = taxonomySchema.parse(form);
+      const data = { name: parsed.name ?? form.name, description: parsed.description ?? '', image: parsed.image ?? '', active: parsed.active ?? true };
       const { error } = isNew ? await supabase.from(table).insert(data) : await supabase.from(table).update(data).eq('id', row!.id);
       if (error) throw error;
       toast({ title: `${label === 'category' ? 'Category' : 'Brand'} ${isNew ? 'added' : 'updated'}` });
